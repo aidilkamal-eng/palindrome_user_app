@@ -9,27 +9,48 @@ class SecondScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Second Screen')),
+      backgroundColor: Colors.white,
+      appBar: AppBar(title: const Text('Second Screen'), backgroundColor: Colors.white, centerTitle: true,),
       body: Consumer<AppStateProvider>(
         builder: (context, appState, child) {
           return Padding(
-            padding: const EdgeInsets.all(16.0),
+            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Welcome'),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Welcome', style: TextStyle(fontSize: 12),),
 
-                Text(appState.userName),
+                    SizedBox(height: 2,),
 
-                Text(appState.selectedUser != null ? '${appState.selectedUser!.firstName} ${appState.selectedUser!.lastName}' : 'No user selected yet'),
+                    Text(appState.userName, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),),
+                  ],
+                ),
+
+                Center(child: Text(
+                    appState.selectedUser != null
+                        ? '${appState.selectedUser!.firstName} ${appState.selectedUser!.lastName}'
+                        : 'No user selected yet',
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  )
+                ),
 
                 ElevatedButton(
-                  child: Text('Choose a User'),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const ThirdScreen()),
-                    );
-                  }
+                    child: Text('Choose a User', style: TextStyle(color: Colors.white)),
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => const ThirdScreen()),
+                      );
+                    },
+                    style: ElevatedButton.styleFrom(
+                      minimumSize: const Size(double.infinity, 41),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                      backgroundColor: Color.fromRGBO(43, 99, 123, 1),
+                    ),
                 ),
               ],
             ),
