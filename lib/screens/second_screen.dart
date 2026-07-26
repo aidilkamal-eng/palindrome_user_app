@@ -20,7 +20,7 @@ class SecondScreen extends StatelessWidget {
 
                 Text(appState.userName),
 
-                Text(appState.selectedUser != null ? appState.selectedUser!.firstName : 'No user selected yet'),
+                Text(appState.selectedUser != null ? '${appState.selectedUser!.firstName} ${appState.selectedUser!.lastName}' : 'No user selected yet'),
 
                 ElevatedButton(
                   child: Text('Choose a User'),
