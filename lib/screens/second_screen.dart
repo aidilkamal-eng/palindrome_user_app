@@ -10,7 +10,7 @@ class SecondScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(title: const Text('Second Screen'), backgroundColor: Colors.white, centerTitle: true,),
+      appBar: AppBar(title: const Text('Second Screen', style: TextStyle(fontWeight: FontWeight.bold),), backgroundColor: Colors.white, centerTitle: true,),
       body: Consumer<AppStateProvider>(
         builder: (context, appState, child) {
           return Padding(

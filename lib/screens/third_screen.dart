@@ -47,11 +47,12 @@ class _ThirdScreenState extends State<ThirdScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Choose a User')),
+      backgroundColor: Colors.white,
+      appBar: AppBar(title: const Text('Choose a User', style: TextStyle(fontWeight: FontWeight.bold),), backgroundColor: Colors.white, centerTitle: true,),
       body: Consumer<UserListProvider>(
         builder: (context, userListProvider, child) {
           if (userListProvider.isLoading && userListProvider.users.isEmpty) {
-            return CircularProgressIndicator();
+            return Center(child: CircularProgressIndicator());
           } else if (userListProvider.errorMessage != null && userListProvider.users.isEmpty) {
             return Center(
               child: Column(
@@ -92,13 +93,24 @@ class _ThirdScreenState extends State<ThirdScreen> {
                   }
 
                   final user = userListProvider.users[index];
-                  return ListTile(
-                    leading: CircleAvatar(
-                      backgroundImage: CachedNetworkImageProvider(user.avatar),
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Column(
+                      children: [
+                        ListTile(
+                          leading: CircleAvatar(
+                            backgroundImage: CachedNetworkImageProvider(user.avatar),
+                          ),
+                          title: Text('${user.firstName} ${user.lastName}', style: TextStyle(fontWeight: FontWeight.bold),),
+                          subtitle: Text(user.email),
+                          onTap: () => _onUserTapped(user),
+                        ),
+
+                        Divider(
+                          thickness: 0.3,
+                        ),
+                      ],
                     ),
-                    title: Text('${user.firstName} ${user.lastName}'),
-                    subtitle: Text(user.email),
-                    onTap: () => _onUserTapped(user),
                   );
                 },
               ),
